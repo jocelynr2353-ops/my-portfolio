@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jocelyn Rodriguez | Biology Student</title>
+<meta name="description" content="Portfolio of Jocelyn Rodriguez, a biology student at William Paterson University interested in public health, human anatomy and physiology, and cellular and molecular biology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Dark mode: navy backgrounds, white text, light blue accents */
+  :root {
+    color-scheme: dark;
+    --bg: #0a1628;
+    --surface: #10223f;
+    --ink: #ffffff;
+    --muted: #b4c3dc;
+    --hema: #8fd0ff;      /* light blue accent (links, labels) */
+    --eosin: #5bb4f0;     /* secondary light blue (rules, focus) */
+    --eosin-soft: #17305a;/* tinted navy for tags and thumbnails */
+    --line: #223a63;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --max: 1040px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.125rem; line-height: 1.7; }
+  img, svg { max-width: 100%; }
+  a { color: var(--hema); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--eosin); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(var(--max), 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); line-height: 1.15; margin: 0; color: var(--ink); }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin-bottom: 1.5rem; }
+  h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+  section { padding: 4.5rem 0; }
+
+  /* Navigation */
+  .nav { position: sticky; top: 0; z-index: 10; background: rgba(10,22,40,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .brand { font-family: var(--head); font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.1rem; }
+  .menu { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .menu a { font-family: var(--head); font-weight: 500; font-size: 1rem; text-decoration: none; color: var(--ink); padding: .25rem 0; border-bottom: 2px solid transparent; }
+  .menu a:hover, .menu a.active { border-bottom-color: var(--eosin); }
+  .toggle { display: none; background: none; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .75rem; font: 500 1rem var(--head); color: var(--hema); cursor: pointer; }
+
+  /* Header / hero */
+  header.hero { padding: 5rem 0 4rem; }
+  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 4.75rem); letter-spacing: -.02em; }
+  .hero .title { font-family: var(--head); font-size: clamp(1.1rem, 2.5vw, 1.4rem); color: var(--muted); margin: 1rem 0 .5rem; }
+  .hero .school { color: var(--muted); margin-bottom: 1.75rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn { display: inline-block; font-family: var(--head); font-weight: 500; text-decoration: none; padding: .7rem 1.4rem; border-radius: 999px; border: 2px solid var(--hema); }
+  .btn.primary { background: var(--hema); color: #0a1628; }
+  .btn.primary:hover { background: #b5e1ff; border-color: #b5e1ff; }
+  .btn.ghost { color: var(--hema); }
+  .btn.ghost:hover { background: var(--eosin-soft); }
+  .cell { justify-self: center; width: min(320px, 80%); }
+  .cell .nucleus { animation: settle 1.6s ease-out both; transform-origin: center; }
+  @keyframes settle { from { transform: scale(.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* About */
+  #about { background: var(--surface); border-block: 1px solid var(--line); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .interests { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+  .interests li { padding-left: 1.1rem; border-left: 4px solid var(--eosin); }
+  .interests strong { font-family: var(--head); color: var(--hema); font-weight: 700; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
+  .skill { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; }
+  .skill p { font-size: 1rem; color: var(--muted); margin: 0; }
+
+  /* Projects */
+  #projects { background: var(--surface); border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .card { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+  @media (hover: hover) {
+    .card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.4); border-color: var(--eosin); }
+  }
+  .card:focus-within { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.4); border-color: var(--eosin); }
+  .card .thumb { height: 140px; background: var(--eosin-soft); display: grid; place-items: center; color: var(--hema); font-family: var(--head); font-weight: 500; }
+  .card .body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .card p { font-size: 1rem; color: var(--muted); }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: auto 0 1rem; }
+  .tags li { font: 500 .85rem var(--head); background: var(--eosin-soft); color: var(--hema); padding: .2rem .7rem; border-radius: 999px; }
+  .card a { font-family: var(--head); font-weight: 500; }
+  .hint { font-size: .95rem; color: var(--muted); margin-top: 1.5rem; }
+
+  footer { padding: 2.5rem 0; color: var(--muted); font-size: 1rem; }
+  footer p { margin: 0 auto 0 0; }
+
+  /* Mobile */
+  @media (max-width: 760px) {
+    .toggle { display: block; }
+    .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: .5rem 1.25rem 1rem; }
+    .menu.open { display: flex; }
+    .menu a { display: block; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    .hero .wrap, .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .cell { order: -1; width: 160px; justify-self: start; }
+    header.hero { padding: 2.5rem 0 3rem; }
+    section { padding: 3.25rem 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cell .nucleus { animation: none; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Jocelyn Rodriguez</a>
+    <button class="toggle" id="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    <ul class="menu" id="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Jocelyn Rodriguez</h1>
+      <p class="title">Biology Student</p>
+      <p class="school">William Paterson University</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn ghost" href="#about">About me</a>
+      </div>
+    </div>
+    <!-- Decorative cell illustration -->
+    <svg class="cell" viewBox="0 0 200 200" role="img" aria-label="Illustration of a stained cell with a nucleus">
+      <circle cx="100" cy="100" r="92" fill="#17305a" stroke="#5bb4f0" stroke-width="4"/>
+      <circle class="nucleus" cx="100" cy="100" r="42" fill="#2f6fb3"/>
+      <circle cx="100" cy="100" r="14" fill="#bfe4ff"/>
+      <ellipse cx="46" cy="70" rx="14" ry="8" fill="#5bb4f0" opacity=".55" transform="rotate(-30 46 70)"/>
+      <ellipse cx="158" cy="132" rx="14" ry="8" fill="#5bb4f0" opacity=".55" transform="rotate(25 158 132)"/>
+      <ellipse cx="62" cy="150" rx="11" ry="6" fill="#8fd0ff" opacity=".4" transform="rotate(15 62 150)"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm a biology student at William Paterson University. I'm interested in how the human body works, from the way organ systems function to the cellular and molecular processes underneath them.</p>
+          <p>I'm also drawn to public health, which looks at how science can support the well-being of whole communities. I'm building a foundation in biology and looking for ways to connect what I learn in class with real-world questions.</p>
+          <!-- EDIT: Add your own sentences here about your goals, coursework, or what you're looking for (internships, research, etc.). -->
+        </div>
+        <ul class="interests">
+          <li><strong>Public health</strong><br>How health is protected and improved across populations.</li>
+          <li><strong>Human anatomy and physiology</strong><br>The structure of the body and how its systems work together.</li>
+          <li><strong>Cellular and molecular biology</strong><br>The cells, molecules, and processes that make life function.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills and focus areas</h2>
+      <div class="skills" id="skills-list"></div>
+      <p class="hint">Edit the <code>skills</code> list in the script at the bottom of this file to add your own lab techniques, tools, and strengths.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <div class="grid" id="project-grid"></div>
+      <p class="hint">Edit the <code>projects</code> list in the script at the bottom of this file to describe your real projects.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:1rem;">
+    <p>&copy; <span id="year"></span> Jocelyn Rodriguez</p>
+    <!-- EDIT: Replace with your email or LinkedIn link, e.g. <a href="mailto:you@example.com">Email me</a> -->
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+  // ===== EDIT YOUR CONTENT HERE =====
+  const skills = [
+    { name: "Human anatomy and physiology", note: "Studying how body structures and systems work together." },
+    { name: "Cellular biology", note: "Studying the structure and function of cells." },
+    { name: "Molecular biology", note: "Studying the molecules and processes inside living cells." },
+    { name: "Public health", note: "Exploring how science supports community health." }
+    // Add more, e.g. { name: "Microscopy", note: "Describe how you've used it." }
+  ];
+
+  const projects = [
+    { title: "Project title one", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" },
+    { title: "Project title two", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" },
+    { title: "Project title three", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" }
+  ];
+  // ==================================
+
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+  const skillsList = document.getElementById("skills-list");
+  skills.forEach(s => {
+    const box = el("div", "skill");
+    box.append(el("h3", "", s.name), el("p", "", s.note));
+    skillsList.append(box);
+  });
+
+  const grid = document.getElementById("project-grid");
+  projects.forEach(p => {
+    const card = el("article", "card");
+    card.append(el("div", "thumb", "Add an image or diagram"));
+    const body = el("div", "body");
+    body.append(el("h3", "", p.title), el("p", "", p.description));
+    const tags = el("ul", "tags");
+    p.tags.forEach(t => tags.append(el("li", "", t)));
+    body.append(tags);
+    if (p.link) {
+      const a = el("a", "", p.linkText || "View project");
+      a.href = p.link;
+      body.append(a);
+    }
+    card.append(body);
+    grid.append(card);
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById("toggle");
+  const menu = document.getElementById("menu");
+  toggle.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  menu.addEventListener("click", e => {
+    if (e.target.tagName === "A") { menu.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
+  });
+
+  // Highlight current section in the nav
+  const links = [...menu.querySelectorAll("a")];
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + en.target.id));
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" });
+  document.querySelectorAll("main section").forEach(s => io.observe(s));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
