@@ -82,13 +82,13 @@
     .card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.4); border-color: var(--eosin); }
   }
   .card:focus-within { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.4); border-color: var(--eosin); }
-  .card .thumb { height: 140px; background: var(--eosin-soft); display: grid; place-items: center; color: var(--hema); font-family: var(--head); font-weight: 500; }
+  .card .thumb { height: 160px; background: var(--eosin-soft); display: grid; place-items: center; border-bottom: 1px solid var(--line); }
+  .card .thumb svg { width: 100%; height: 100%; display: block; }
   .card .body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
   .card p { font-size: 1rem; color: var(--muted); }
-  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: auto 0 1rem; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: auto 0 0; }
   .tags li { font: 500 .85rem var(--head); background: var(--eosin-soft); color: var(--hema); padding: .2rem .7rem; border-radius: 999px; }
   .card a { font-family: var(--head); font-weight: 500; }
-  .hint { font-size: .95rem; color: var(--muted); margin-top: 1.5rem; }
 
   footer { padding: 2.5rem 0; color: var(--muted); font-size: 1rem; }
   footer p { margin: 0 auto 0 0; }
@@ -156,7 +156,6 @@
         <div>
           <p>I'm a biology student at William Paterson University. I'm interested in how the human body works, from the way organ systems function to the cellular and molecular processes underneath them.</p>
           <p>I'm also drawn to public health, which looks at how science can support the well-being of whole communities. I'm building a foundation in biology and looking for ways to connect what I learn in class with real-world questions.</p>
-          <!-- EDIT: Add your own sentences here about your goals, coursework, or what you're looking for (internships, research, etc.). -->
         </div>
         <ul class="interests">
           <li><strong>Public health</strong><br>How health is protected and improved across populations.</li>
@@ -171,7 +170,6 @@
     <div class="wrap">
       <h2>Skills and focus areas</h2>
       <div class="skills" id="skills-list"></div>
-      <p class="hint">Edit the <code>skills</code> list in the script at the bottom of this file to add your own lab techniques, tools, and strengths.</p>
     </div>
   </section>
 
@@ -179,7 +177,6 @@
     <div class="wrap">
       <h2>Projects</h2>
       <div class="grid" id="project-grid"></div>
-      <p class="hint">Edit the <code>projects</code> list in the script at the bottom of this file to describe your real projects.</p>
     </div>
   </section>
 </main>
@@ -187,25 +184,71 @@
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:1rem;">
     <p>&copy; <span id="year"></span> Jocelyn Rodriguez</p>
-    <!-- EDIT: Replace with your email or LinkedIn link, e.g. <a href="mailto:you@example.com">Email me</a> -->
     <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <script>
-  // ===== EDIT YOUR CONTENT HERE =====
+  // ===== Content =====
   const skills = [
     { name: "Human anatomy and physiology", note: "Studying how body structures and systems work together." },
     { name: "Cellular biology", note: "Studying the structure and function of cells." },
     { name: "Molecular biology", note: "Studying the molecules and processes inside living cells." },
     { name: "Public health", note: "Exploring how science supports community health." }
-    // Add more, e.g. { name: "Microscopy", note: "Describe how you've used it." }
   ];
 
   const projects = [
-    { title: "Project title one", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" },
-    { title: "Project title two", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" },
-    { title: "Project title three", description: "Describe what this project is, what question it asked, and what you did.", tags: ["Topic", "Course"], link: "", linkText: "View project" }
+    {
+      title: "Cell Growth and Population Analysis",
+      description: "Used a hemocytometer to measure cell concentration, analyze growth patterns, and calculate population doubling time.",
+      tags: ["Cell biology", "Hemocytometer", "Growth analysis"],
+      art: `<svg viewBox="0 0 340 160" role="img" aria-label="Hemocytometer counting grid with cells next to an upward growth curve" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="28" width="108" height="108" rx="4" stroke="#8fd0ff" stroke-width="2.5"/>
+        <path d="M60 28v108M96 28v108M24 64h108M24 100h108" stroke="#5bb4f0" stroke-width="1.5" opacity=".7"/>
+        <g fill="#bfe4ff" stroke="none">
+          <circle cx="40" cy="44" r="5"/><circle cx="76" cy="50" r="5"/><circle cx="112" cy="40" r="5"/>
+          <circle cx="48" cy="82" r="5"/><circle cx="84" cy="78" r="5"/><circle cx="118" cy="86" r="5"/>
+          <circle cx="38" cy="118" r="5"/><circle cx="72" cy="124" r="5"/><circle cx="104" cy="114" r="5"/>
+        </g>
+        <path d="M176 136V30M176 136h140" stroke="#8fd0ff" stroke-width="2"/>
+        <path d="M184 126C220 124 244 118 262 98S292 48 312 36" stroke="#bfe4ff" stroke-width="3"/>
+        <g fill="#8fd0ff" stroke="none"><circle cx="184" cy="126" r="4"/><circle cx="224" cy="122" r="4"/><circle cx="262" cy="98" r="4"/><circle cx="312" cy="36" r="4"/></g>
+      </svg>`
+    },
+    {
+      title: "Yeast Cell Signaling",
+      description: "Investigated how yeast cells respond to chemical signals and how signaling pathways influence gene expression and cell cycle regulation.",
+      tags: ["Yeast", "Cell signaling", "Gene expression"],
+      art: `<svg viewBox="0 0 340 160" role="img" aria-label="Yeast cell with a bud receiving chemical signals that travel to the nucleus" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="180" cy="86" rx="62" ry="54" fill="#10223f" stroke="#8fd0ff" stroke-width="3"/>
+        <circle cx="244" cy="50" r="24" fill="#10223f" stroke="#8fd0ff" stroke-width="3"/>
+        <circle cx="172" cy="90" r="22" fill="#2f6fb3" stroke="#bfe4ff" stroke-width="2"/>
+        <path d="M160 90q6-10 12 0t12 0" stroke="#bfe4ff" stroke-width="2"/>
+        <g fill="#5bb4f0" stroke="none"><rect x="112" y="56" width="10" height="16" rx="3"/><rect x="108" y="96" width="10" height="16" rx="3"/></g>
+        <g fill="#bfe4ff" stroke="none"><circle cx="48" cy="48" r="6"/><circle cx="72" cy="84" r="6"/><circle cx="46" cy="118" r="6"/></g>
+        <path d="M58 52L106 62M80 86L104 90M56 116L104 106" stroke="#5bb4f0" stroke-width="1.8" stroke-dasharray="4 4"/>
+        <path d="M122 68C136 70 144 76 148 84" stroke="#bfe4ff" stroke-width="2.5"/>
+        <path d="M143 82l6 4-7 2" stroke="#bfe4ff" stroke-width="2.5"/>
+        <path d="M236 46h16M244 38v16" stroke="#5bb4f0" stroke-width="2"/>
+      </svg>`
+    },
+    {
+      title: "Organic Chemistry Reaction Analysis",
+      description: "Studied organic reaction mechanisms, molecular structures, and the formation of reaction products.",
+      tags: ["Organic chemistry", "Reaction mechanisms"],
+      art: `<svg viewBox="0 0 340 160" role="img" aria-label="Organic reaction in which a hydroxide ion replaces bromine on a carbon chain" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 112L40 96L64 112L88 96" stroke="#bfe4ff" stroke-width="3"/>
+        <text x="94" y="102" fill="#8fd0ff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" stroke="none">Br</text>
+        <text x="30" y="42" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" stroke="none">HO&#8315;</text>
+        <path d="M56 48C76 48 90 62 90 86" stroke="#5bb4f0" stroke-width="2.2"/>
+        <path d="M84 79l6 8 6-8" stroke="#5bb4f0" stroke-width="2.2"/>
+        <path d="M138 100h52" stroke="#8fd0ff" stroke-width="3"/>
+        <path d="M180 90l12 10-12 10" stroke="#8fd0ff" stroke-width="3"/>
+        <path d="M214 112L238 96L262 112L286 96" stroke="#bfe4ff" stroke-width="3"/>
+        <text x="292" y="102" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" stroke="none">OH</text>
+        <text x="286" y="50" fill="#8fd0ff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" stroke="none">Br&#8315;</text>
+      </svg>`
+    }
   ];
   // ==================================
 
@@ -221,17 +264,14 @@
   const grid = document.getElementById("project-grid");
   projects.forEach(p => {
     const card = el("article", "card");
-    card.append(el("div", "thumb", "Add an image or diagram"));
+    const thumb = el("div", "thumb");
+    thumb.innerHTML = p.art; // static, trusted SVG defined above
+    card.append(thumb);
     const body = el("div", "body");
     body.append(el("h3", "", p.title), el("p", "", p.description));
     const tags = el("ul", "tags");
     p.tags.forEach(t => tags.append(el("li", "", t)));
     body.append(tags);
-    if (p.link) {
-      const a = el("a", "", p.linkText || "View project");
-      a.href = p.link;
-      body.append(a);
-    }
     card.append(body);
     grid.append(card);
   });
